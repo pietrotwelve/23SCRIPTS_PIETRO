@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>23 Scripts Pietro</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      }
+
+    body {
+      background: #f0f2f5;
+      font-family: Arial, sans-serif;
+      color: #222;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 15px 30px;
+    }
+
+    .foto {
+      background: white;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .foto img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 0;
+    }
+    
+    .foto h1 {
+      margin-top: 12px;
+      font-size: 28px;
+      color: #2c3e50;
+    }
+
+    .foto p {
+      color: #666;
+      font-size: 16px;
+      margin-top: 5px;
+    }
+
+    main {
+      flex: 1;
+      max-width: 960px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .grid button {
+      background: #2c3e50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 20px 15px;
+      font-size: 18px;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.25s ease;
+    }
+
+    .grid button:hover {
+      background: #3d5166;
+      transform: scale(1.08);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+    }
+      
+
+    .grid button:active {
+      transform: scale(0~.96); 
+    }
+
+    footer {
+      background: #2c3e50;
+      color: #aaa;
+      text-align: center;
+      padding: 16px;
+      font-size: 0.82rem;
+      margin-top: 40px;
+    }
+
+    footer span { 
+      color: white; 
+    }
+  </style>
+</head>
+<body>
+
+
+    <script type="text/javascript">
+
+    function script1() {
+      var letra = prompt("Digite uma letra:");
+      letra = letra.toLowerCase();
+      if (letra == "a" || letra == "e" || letra == "i" || letra == "o" || letra == "u") {
+        alert("A letra " + letra + " e uma VOGAL.");
+      } else {
+        alert("A letra " + letra + " e uma CONSOANTE.");
+      }
+    }
+
+    function script2() {
+      var nota1 = parseFloat(prompt("Digite a primeira nota:"));
+      var nota2 = parseFloat(prompt("Digite a segunda nota:"));
+      var media = (nota1 + nota2) / 2;
+      if (media == 10) {
+        alert("Media: " + media + "\nAprovado com Distincao!");
+      } else if (media >= 7) {
+        alert("Media: " + media + "\nAprovado!");
+      } else {
+        alert("Media: " + media + "\nReprovado!");
+      }
+    }
+
+    function script3() {
+      var n1 = parseInt(prompt("Digite o primeiro numero:"));
+      var n2 = parseInt(prompt("Digite o segundo numero:"));
+      var n3 = parseInt(prompt("Digite o terceiro numero:"));
+      var maior = n1;
+      if (n2 > maior) maior = n2;
+      if (n3 > maior) maior = n3;
+      alert("O maior numero e: " + maior);
+    }
+
+    function script4() {
+      var num1 = parseInt(prompt("Digite o valor do numero 1:"));
+      var num2 = parseInt(prompt("Digite o valor do numero 2:"));
+      alert(`Os numeros antes da troca eram: ${num1} e ${num2}`);
+      var temp = num1;
+      num1 = num2;
+      num2 = temp;
+      alert(`Os numeros depois da troca ficaram: ${num1} e ${num2}`);
+    }
+
+    function script5() {
+      var n1 = parseInt(prompt("Digite o primeiro numero:"));
+      var n2 = parseInt(prompt("Digite o segundo numero:"));
+      var n3 = parseInt(prompt("Digite o terceiro numero:"));
+      var maior = n1;
+      var menor = n1;
+      if (n2 > maior) maior = n2;
+      if (n3 > maior) maior = n3;
+      if (n2 < menor) menor = n2;
+      if (n3 < menor) menor = n3;
+      alert("Maior: " + maior + "\nMenor: " + menor);
+    }
+
+    function script6() {
+      var n1 = parseInt(prompt("Digite o primeiro numero:"));
+      var n2 = parseInt(prompt("Digite o segundo numero:"));
+      var n3 = parseInt(prompt("Digite o terceiro numero:"));
+      var temp;
+      if (n1 < n2) { temp = n1; n1 = n2; n2 = temp; }
+      if (n2 < n3) { temp = n2; n2 = n3; n3 = temp; }
+      if (n1 < n2) { temp = n1; n1 = n2; n2 = temp; }
+      alert("Ordem decrescente: " + n1 + ", " + n2 + ", " + n3);
+    }
+
+    function script7() {
+      var turno = prompt("Digite o turno (M=Manha / V=Tarde / N=Noite):").toUpperCase();
+      if (turno == "M") {
+        alert("Bom Dia!");
+      } else if (turno == "V") {
+        alert("Boa Tarde!");
+      } else if (turno == "N") {
+        alert("Boa Noite!");
+      } else {
+        alert("Valor Invalido!");
+      }
+    }
+
+    function script8() {
+      var salario = parseFloat(prompt("Digite o salario atual:"));
+      var perc;
+      if (salario <= 1480) {
+        perc = 20;
+      } else if (salario <= 1900) {
+        perc = 15;
+      } else if (salario <= 2500) {
+        perc = 10;
+      } else {
+        perc = 5;
+      }
+      var aumento = salario * perc / 100;
+      var novoSalario = salario + aumento;
+      alert(`Salario antes: R$ ${salario.toFixed(2)}\nPercentual: ${perc}%\nAumento: R$ ${aumento.toFixed(2)}\nNovo salario: R$ ${novoSalario.toFixed(2)}`);
+    }
+
+    function script9() {
+      var valorHora = parseFloat(prompt("Digite o valor da hora:"));
+      var horasTrabalhadas = parseFloat(prompt("Digite a quantidade de horas trabalhadas no mes:"));
+      var salarioBruto = valorHora * horasTrabalhadas;
+      var percIR;
+      if (salarioBruto <= 2112) {
+        percIR = 0;
+      } else if (salarioBruto <= 2826.65) {
+        percIR = 7.5;
+      } else if (salarioBruto <= 3751.05) {
+        percIR = 15;
+      } else if (salarioBruto <= 4664.68) {
+        percIR = 22.5;
+      } else {
+        percIR = 27.5;
+      }
+      var ir = salarioBruto * percIR / 100;
+      var sindicato = salarioBruto * 0.03;
+      var fgts = salarioBruto * 0.11;
+      var salarioLiquido = salarioBruto - ir - sindicato;
+      alert(`Salario Bruto: R$ ${salarioBruto.toFixed(2)}\nIR (${percIR}%): R$ ${ir.toFixed(2)}\nSindicato (3%): R$ ${sindicato.toFixed(2)}\nFGTS (11%, pago pela empresa): R$ ${fgts.toFixed(2)}\nSalario Liquido: R$ ${salarioLiquido.toFixed(2)}`);
+    }
+
+    function script10() {
+      var num = parseInt(prompt("Digite um numero de 1 a 7:"));
+      if (num == 1) {
+        alert("Domingo");
+      } else if (num == 2) {
+        alert("Segunda-feira");
+      } else if (num == 3) {
+        alert("Terca-feira");
+      } else if (num == 4) {
+        alert("Quarta-feira");
+      } else if (num == 5) {
+        alert("Quinta-feira");
+      } else if (num == 6) {
+        alert("Sexta-feira");
+      } else if (num == 7) {
+        alert("Sabado");
+      } else {
+        alert("Valor Invalido!");
+      }
+    }
+
+    function script11() {
+      var nota1 = parseFloat(prompt("Digite a primeira nota:"));
+      var nota2 = parseFloat(prompt("Digite a segunda nota:"));
+      var media = (nota1 + nota2) / 2;
+      var conceito;
+      if (media >= 9) {
+        conceito = "A";
+      } else if (media >= 7.5) {
+        conceito = "B";
+      } else if (media >= 6) {
+        conceito = "C";
+      } else if (media >= 4) {
+        conceito = "D";
+      } else {
+        conceito = "E";
+      }
+      var status;
+      if (conceito == "A" || conceito == "B" || conceito == "C") {
+        status = "APROVADO";
+      } else {
+        status = "REPROVADO";
+      }
+      alert(`Nota 1: ${nota1}\nNota 2: ${nota2}\nMedia: ${media.toFixed(1)}\nConceito: ${conceito}\n${status}`);
+    }
+
+    function script12() {
+      var a = parseFloat(prompt("Digite o lado A:"));
+      var b = parseFloat(prompt("Digite o lado B:"));
+      var c = parseFloat(prompt("Digite o lado C:"));
+      if (a + b > c && a + c > b && b + c > a) {
+        if (a == b && b == c) {
+          alert("E um triangulo EQUILATERO.");
+        } else if (a == b || b == c || a == c) {
+          alert("E um triangulo ISOSCELES.");
+        } else {
+          alert("E um triangulo ESCALENO.");
+        }
+      } else {
+        alert("Esses valores NAO formam um triangulo.");
+      }
+    }
+
+    function script13() {
+      var a = parseFloat(prompt("Digite o coeficiente a:"));
+      var b = parseFloat(prompt("Digite o coeficiente b:"));
+      var c = parseFloat(prompt("Digite o coeficiente c:"));
+      if (a == 0) {
+        alert("O coeficiente 'a' nao pode ser zero.");
+      } else {
+        var delta = b * b - 4 * a * c;
+        if (delta < 0) {
+          alert("Delta = " + delta + "\nSem raizes reais.");
+        } else if (delta == 0) {
+          var x = -b / (2 * a);
+          alert("Delta = 0\nRaiz dupla: x = " + x.toFixed(4));
+        } else {
+          var x1 = (-b + Math.sqrt(delta)) / (2 * a);
+          var x2 = (-b - Math.sqrt(delta)) / (2 * a);
+          alert(`Delta = ${delta.toFixed(2)}\nx1 = ${x1.toFixed(4)}\nx2 = ${x2.toFixed(4)}`);
+        }
+      }
+    }
+
+    function script14() {
+      var ano = parseInt(prompt("Digite um ano:"));
+      if ((ano % 4 == 0 && ano % 100 != 0) || (ano % 400 == 0)) {
+        alert(ano + " e um ano BISSEXTO.");
+      } else {
+        alert(ano + " NAO e um ano bissexto.");
+      }
+    }
+
+    function script15() {
+      var data = prompt("Digite uma data (dd/mm/aaaa):");
+      var partes = data.split("/");
+      var dia = parseInt(partes[0]);
+      var mes = parseInt(partes[1]);
+      var ano = parseInt(partes[2]);
+      var diasMes = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+      if ((ano % 4 == 0 && ano % 100 != 0) || (ano % 400 == 0)) {
+        diasMes[1] = 29;
+      }
+      if (mes < 1 || mes > 12) {
+        alert("Data invalida: mes incorreto.");
+      } else if (dia < 1 || dia > diasMes[mes - 1]) {
+        alert("Data invalida: dia incorreto.");
+      } else {
+        alert(data + " e uma data VALIDA.");
+      }
+    }
+
+    function script16() {
+      var num = parseInt(prompt("Digite um numero inteiro:"));
+      if (num % 2 == 0) {
+        alert(num + " e PAR.");
+      } else {
+        alert(num + " e IMPAR.");
+      }
+    }
+
+    function script17() {
+      var num = parseInt(prompt("Digite um numero de 0 a 999:"));
+      var c = Math.floor(num / 100);
+      var d = Math.floor((num % 100) / 10);
+      var u = num % 10;
+      var partes = [];
+      if (c > 0) partes.push(c + (c == 1 ? " centena" : " centenas"));
+      if (d > 0) partes.push(d + (d == 1 ? " dezena" : " dezenas"));
+      if (u > 0) partes.push(u + (u == 1 ? " unidade" : " unidades"));
+      var resultado;
+      if (partes.length == 1) resultado = partes[0];
+      else if (partes.length == 2) resultado = partes[0] + " e " + partes[1];
+      else resultado = partes[0] + ", " + partes[1] + " e " + partes[2];
+      alert(num + " = " + resultado);
+    }
+
+    function script18() {
+      var val = parseInt(prompt("Digite o valor do saque (R$):"));
+      var n100 = Math.floor(val / 100); val -= n100 * 100;
+      var n50  = Math.floor(val / 50);  val -= n50  * 50;
+      var n20  = Math.floor(val / 20);  val -= n20  * 20;
+      var n10  = Math.floor(val / 10);
+      alert(`Notas fornecidas:\nR$ 100: ${n100} nota(s)\nR$ 50:  ${n50} nota(s)\nR$ 20:  ${n20} nota(s)\nR$ 10:  ${n10} nota(s)`);
+    }
+
+    function script19() {
+      var num = parseFloat(prompt("Digite um numero:"));
+      if (Math.round(num) == num) {
+        alert(num + " e um numero INTEIRO.");
+      } else {
+        alert(num + " e um numero DECIMAL.");
+      }
+    }
+
+    function script20() {
+      var num1 = parseFloat(prompt("Digite o primeiro numero:"));
+      var num2 = parseFloat(prompt("Digite o segundo numero:"));
+      var op = prompt("Digite a operacao (+, -, *, /):");
+      var resultado;
+      if (op == "+") resultado = num1 + num2;
+      else if (op == "-") resultado = num1 - num2;
+      else if (op == "*") resultado = num1 * num2;
+      else if (op == "/") resultado = num1 / num2;
+      var parImpar = (Math.round(resultado) == resultado) ? (resultado % 2 == 0 ? "Par" : "Impar") : "Decimal";
+      var posNeg = resultado > 0 ? "Positivo" : resultado < 0 ? "Negativo" : "Zero";
+      var intDec = (Math.round(resultado) == resultado) ? "Inteiro" : "Decimal";
+      alert(`${num1} ${op} ${num2} = ${resultado}\nPar/Impar: ${parImpar}\nPositivo/Negativo: ${posNeg}\nInteiro/Decimal: ${intDec}`);
+    }
+
+    function script21() {
+      var perguntas = [
+        "Telefonou para a vitima?",
+        "Esteve no local do crime?",
+        "Mora perto da vitima?",
+        "Devia para a vitima?",
+        "Ja trabalhou com a vitima?"
+      ];
+      var count = 0;
+      for (var i = 0; i < perguntas.length; i++) {
+        var resp = prompt(perguntas[i] + " (s/n)").toLowerCase();
+        if (resp == "s") count++;
+      }
+      var classificacao;
+      if (count <= 1) {
+        classificacao = "INOCENTE";
+      } else if (count == 2) {
+        classificacao = "SUSPEITO";
+      } else if (count <= 4) {
+        classificacao = "CUMPLICE";
+      } else {
+        classificacao = "ASSASSINO";
+      }
+      alert("Respostas positivas: " + count + "\nClassificacao: " + classificacao);
+    }
+
+    function script22() {
+      var litros = parseFloat(prompt("Digite a quantidade de litros:"));
+      var tipo = prompt("Digite o tipo de combustivel (A=Alcool / G=Gasolina):").toUpperCase();
+      var preco;
+      var nome;
+      if (tipo == "A") {
+        preco = 4.39;
+        nome = "Alcool";
+      } else {
+        preco = 6.79;
+        nome = "Gasolina";
+      }
+      var total;
+      if (tipo == "A") {
+        if (litros <= 20) {
+          total = litros * preco * 0.97;
+        } else {
+          total = 20 * preco * 0.97 + (litros - 20) * preco * 0.95;
+        }
+      } else {
+        if (litros <= 20) {
+          total = litros * preco * 0.96;
+        } else {
+          total = 20 * preco * 0.96 + (litros - 20) * preco * 0.94;
+        }
+      }
+      alert(`Combustivel: ${nome}\nLitros: ${litros}\nPreco por litro: R$ ${preco.toFixed(2)}\nTotal a pagar: R$ ${total.toFixed(2)}`);
+    }
+
+    function script23() {
+      var kgMorango = parseFloat(prompt("Digite a quantidade de morango (kg):"));
+      var kgMaca = parseFloat(prompt("Digite a quantidade de maca (kg):"));
+      var valorMorango;
+      var valorMaca;
+      if (kgMorango <= 5) {
+        valorMorango = kgMorango * 24;
+      } else {
+        valorMorango = 5 * 24 + (kgMorango - 5) * 20;
+      }
+      if (kgMaca <= 5) {
+        valorMaca = kgMaca * 14.80;
+      } else {
+        valorMaca = 5 * 14.80 + (kgMaca - 5) * 12.40;
+      }
+      var total = valorMorango + valorMaca;
+      var desconto = 0;
+      if (kgMorango + kgMaca > 12 || total > 180) {
+        desconto = total * 0.10;
+      }
+      var totalFinal = total - desconto;
+      alert(`Morango (${kgMorango}kg): R$ ${valorMorango.toFixed(2)}\nMaca (${kgMaca}kg): R$ ${valorMaca.toFixed(2)}\nSubtotal: R$ ${total.toFixed(2)}\nDesconto: R$ ${desconto.toFixed(2)}\nTotal a pagar: R$ ${totalFinal.toFixed(2)}`);
+    }
+
+  </script>
+
+
+<header>
+  <h2>Scripts Javascript Pietro</h2>
+</header>
+
+<section class="foto">
+  <img src="foto.png">
+  <h2>Pietro Pimentel de Mello</h2>
+  <p>23 Scripts JavaScript</p>
+</section>
+
+<main>
+  <div class="grid">
+    <button onclick="script1()">Script 1</button>
+    <button onclick="script2()">Script 2</button>
+    <button onclick="script3()">Script 3</button>
+    <button onclick="script4()">Script 4</button>
+    <button onclick="script5()">Script 5</button>
+    <button onclick="script6()">Script 6</button>
+    <button onclick="script7()">Script 7</button>
+    <button onclick="script8()">Script 8</button>
+    <button onclick="script9()">Script 9</button>
+    <button onclick="script10()">Script 10</button>
+    <button onclick="script11()">Script 11</button>
+    <button onclick="script12()">Script 12</button>
+    <button onclick="script13()">Script 13</button>
+    <button onclick="script14()">Script 14</button>
+    <button onclick="script15()">Script 15</button>
+    <button onclick="script16()">Script 16</button>
+    <button onclick="script17()">Script 17</button>
+    <button onclick="script18()">Script 18</button>
+    <button onclick="script19()">Script 19</button>
+    <button onclick="script20()">Script 20</button>
+    <button onclick="script21()">Script 21</button>
+    <button onclick="script22()">Script 22</button>
+    <button onclick="script23()">Script 23</button>
+  </div>
+</main>
+
+<footer>
+  Feito por <span>Pietro</span>
+</footer>
+
+</body>
+</html>
